@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineMatch AI — Smart Movie Recommendations</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Local CSS Link -->
+    <link rel="stylesheet" href="static/style.css">
+</head>
+
+<body>
+
+    <!-- Animated Glassmorphic Background -->
+    <div class="stars-bg"></div>
+    <div class="blob-1"></div>
+    <div class="blob-2"></div>
+
+    <div class="app-wrapper animate-fade-in">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <span class="logo-text">Cine<span class="gradient-text">Match AI</span></span>
+            </div>
+            <div class="header-tagline">Your personal intelligent movie recommendation engine</div>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="main-container">
+            <!-- Search Control -->
+            <section class="search-section" aria-label="Movie Search">
+                <div class="search-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="movie" placeholder="Search a movie (e.g. Inception, Interstellar, Dune)..."
+                        onkeydown="if(event.key === 'Enter') searchMovie()">
+                    <button class="search-btn" id="searchBtn" onclick="searchMovie()">
+                        <span>Search</span>
+                        <i class="fa-solid fa-arrow-right-long button-arrow"></i>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Loading & Error Status Wrapper -->
+            <div id="status-container" class="status-container"></div>
+
+            <!-- Spotlight (Main searched movie) Section -->
+            <section id="movie-spotlight" class="movie-spotlight hidden"></section>
+
+            <!-- Recommendations Grid Section -->
+            <section id="recommendations-container" class="recommendations-container hidden">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-sparkles accent-color"></i>
+                        <span>AI Recommended for You</span>
+                    </h2>
+                    <p class="section-subtitle">Based on your taste profile and movie mechanics</p>
+                </div>
+                <div id="recommendations-grid" class="recommendations-grid"></div>
+            </section>
+
+            <!-- Onboarding / Trending Showcase Section -->
+            <section id="trending-container" class="trending-container">
+                <div class="section-header">
+                    <h2 class="section-title">
+                        <i class="fa-solid fa-fire accent-color"></i>
+                        <span>Discover Popular Movies</span>
+                    </h2>
+                    <p class="section-subtitle">Select a movie below to generate recommendations instantly</p>
+                </div>
+                <div id="trending-grid" class="trending-grid">
+                    <!-- Loaded dynamically via JavaScript -->
+                    <div class="trending-skeleton-wrapper">
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                        <div class="skeleton-card"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>Powered by TMDB API &bull; Crafted with <i class="fa-solid fa-heart accent-color animate-pulse"></i> for
+                Cinema Lovers</p>
+        </footer>
+    </div>
+
+    <!-- Script Import -->
+    <script src="static/script.js"></script>
+</body>
+
+</html>
